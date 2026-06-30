@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Opening note in Obsidian…</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:2rem;color:#222}a{color:#7c3aed}</style>
+</head>
+<body>
+<p id="status">Opening in Obsidian…</p>
+<p id="fallback" style="display:none">
+  If it didn't open, <a id="link" href="#">tap here to open the note in Obsidian</a>.
+</p>
+<script>
+  // Generic redirect shim. The obsidian:// target rides entirely in the URL #fragment
+  // (e.g. #second-brain/_agent%2Factions%2Fact-123), which browsers keep client-side and
+  // never send to the server — so no note path is logged here. Nothing vault-specific is
+  // stored in this page; it only forwards whatever fragment it is handed.
+  (function () {
+    var h = location.hash.slice(1);
+    if (!h) { document.getElementById('status').textContent = 'No note specified.'; return; }
+    var i = h.indexOf('/');
+    var vault = i < 0 ? h : h.slice(0, i);
+    var file = i < 0 ? '' : h.slice(i + 1);
+    var url = 'obsidian://open?vault=' + vault + (file ? '&file=' + file : '');
+    location.replace(url);
+    setTimeout(function () {
+      document.getElementById('link').href = url;
+      document.getElementById('fallback').style.display = 'block';
+    }, 500);
+  })();
+</script>
+</body>
+</html>
